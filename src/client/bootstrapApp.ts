@@ -1,26 +1,17 @@
 import { createElement } from 'react';
 import { createRoot } from 'react-dom/client';
-import * as Phaser from 'phaser';
-import { installCrispPhaserText } from './crispPhaserText';
-import { BattleArenaScene } from './scenes/BattleArenaScene';
+import { isSoundMuted, onSoundMutedChanged } from './soundSettings';
+import { BattleStageHD2D } from './three/BattleStageHD2D';
 import { IncursionApp } from './ui/IncursionApp';
-import { installDomUiSounds, installPhaserUiSounds } from './uiSounds';
+import { installDomUiSounds } from './uiSounds';
 
-export function mountIncursionGame(canvasParentId: string): void {
-  installDomUiSounds();
+async function bootPhaserFallback(container: HTMLElement, canvasParentId: string): Promise<void> {
+  const Phaser = await import('phaser');
+  const { installCrispPhaserText } = await import('./crispPhaserText');
+  const { BattleArenaScene } = await import('./scenes/BattleArenaScene');
 
-  const uiRoot = document.getElementById('ui-root');
-  if (!uiRoot) {
-    throw new Error('#ui-root element not found');
-  }
-
-  // Do NOT wrap in StrictMode so Phaser is instantiated once
-  const root = createRoot(uiRoot);
-  root.render(createElement(IncursionApp));
-
-  const container = document.getElementById(canvasParentId);
-  const initWidth = container?.clientWidth || window.innerWidth || 800;
-  const initHeight = container?.clientHeight || window.innerHeight || 600;
+  const initWidth = container.clientWidth || window.innerWidth || 800;
+  const initHeight = container.clientHeight || window.innerHeight || 600;
 
   const game = new Phaser.Game({
     type: Phaser.AUTO,
@@ -43,7 +34,18 @@ export function mountIncursionGame(canvasParentId: string): void {
     scene: [BattleArenaScene],
   });
 
-  installPhaserUiSounds(game);
+  const syncGameMute = (): void => {
+    game.sound.mute = document.hidden || isSoundMuted();
+  };
+  syncGameMute();
+  const stopSoundListener = onSoundMutedChanged((muted) => {
+    game.sound.mute = document.hidden || muted;
+  });
+  document.addEventListener('visibilitychange', syncGameMute);
+  game.events.once(Phaser.Core.Events.DESTROY, () => {
+    stopSoundListener();
+    document.removeEventListener('visibilitychange', syncGameMute);
+  });
   installCrispPhaserText(game);
 
   const syncSize = (width: number, height: number): void => {
@@ -59,7 +61,7 @@ export function mountIncursionGame(canvasParentId: string): void {
     }
   };
 
-  if (container && typeof ResizeObserver !== 'undefined') {
+  if (typeof ResizeObserver !== 'undefined') {
     const observer = new ResizeObserver((entries) => {
       for (const entry of entries) {
         const { width, height } = entry.contentRect;
@@ -68,4 +70,42 @@ export function mountIncursionGame(canvasParentId: string): void {
     });
     observer.observe(container);
   }
+}
+
+export function mountIncursionGame(canvasParentId: string): void {
+  installDomUiSounds();
+
+  const uiRoot = document.getElementById('ui-root');
+  if (!uiRoot) {
+    throw new Error('#ui-root element not found');
+  }
+
+  const root = createRoot(uiRoot);
+  root.render(createElement(IncursionApp));
+
+  const container = document.getElementById(canvasParentId);
+  if (!container) return;
+
+  const rendererParam =
+    typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('renderer')
+      : null;
+
+  if (rendererParam === 'phaser') {
+    void bootPhaserFallback(container, canvasParentId);
+    return;
+  }
+
+  if (rendererParam === 'mannequin') {
+    void import('./three/BattleStage3D')
+      .then(({ BattleStage3D }) => BattleStage3D.mount(container))
+      .catch(() => bootPhaserFallback(container, canvasParentId));
+    return;
+  }
+
+  // Default: HD-2D / 2.5D Illustrated Three.js renderer (with automatic Phaser fallback if WebGL fails)
+  void BattleStageHD2D.mount(container).catch((err) => {
+    console.warn('[HD-2D] WebGL Three.js unavailable, falling back to Phaser:', err);
+    void bootPhaserFallback(container, canvasParentId);
+  });
 }

@@ -1,4 +1,3 @@
-import * as Phaser from 'phaser';
 import { isSoundMuted, onSoundMutedChanged } from './soundSettings';
 
 let audioContext: AudioContext | null = null;
@@ -124,20 +123,5 @@ export const installDomUiSounds = (): void => {
     const control = closestUiControl(event.target);
     if (!control || control.matches(':disabled, [aria-disabled="true"]')) return;
     playTone(520, 0.06, 0.045, 'triangle', true);
-  });
-};
-
-export const installPhaserUiSounds = (game: Phaser.Game): void => {
-  const syncGameMute = (): void => {
-    game.sound.mute = document.hidden || isSoundMuted();
-  };
-  syncGameMute();
-  const stopSoundListener = onSoundMutedChanged((muted) => {
-    game.sound.mute = document.hidden || muted;
-  });
-  document.addEventListener('visibilitychange', syncGameMute);
-  game.events.once(Phaser.Core.Events.DESTROY, () => {
-    stopSoundListener();
-    document.removeEventListener('visibilitychange', syncGameMute);
   });
 };

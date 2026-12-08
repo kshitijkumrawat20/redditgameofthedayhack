@@ -670,17 +670,46 @@ export function BattleView({
                       : tier.frameColor,
                 }}
               >
-                <div style={{ position: 'relative', height: 'clamp(50px, 8.5vh, 72px)', width: '100%' }}>
+                <div
+                  style={{
+                    position: 'relative',
+                    height: 'clamp(56px, 9.4vh, 82px)',
+                    width: '100%',
+                    overflow: 'hidden',
+                    background: `radial-gradient(circle at 65% 35%, ${hero.primaryColor}44 0%, #050812 88%)`,
+                  }}
+                >
                   <img
                     src={getCardArtPath(card.id)}
+                    alt=""
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      opacity: 0.42,
+                      display: 'block',
+                    }}
+                  />
+                  <img
+                    src={hero.fullSpritePath}
                     alt={cardTitle}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    style={{
+                      position: 'relative',
+                      width: '100%',
+                      height: '122%',
+                      objectFit: 'contain',
+                      objectPosition: '55% 6%',
+                      filter: `drop-shadow(0 0 8px ${hero.primaryColor}aa)`,
+                      display: 'block',
+                    }}
                   />
                   <div
                     style={{
                       position: 'absolute',
                       inset: 0,
-                      background: 'linear-gradient(180deg, transparent 35%, rgba(9, 14, 28, 0.96) 100%)',
+                      background: 'linear-gradient(180deg, transparent 32%, rgba(9, 14, 28, 0.96) 100%)',
                     }}
                   />
                   <img
