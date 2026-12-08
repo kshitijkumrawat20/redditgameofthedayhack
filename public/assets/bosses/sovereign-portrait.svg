@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="110 24 200 200">
+  <defs>
+    <linearGradient id="b_cloak_1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#166534"/><stop offset="100%" stop-color="#052e16"/>
+    </linearGradient>
+    <linearGradient id="b_steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1"/><stop offset="48%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <radialGradient id="b_aura_1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="40%" stop-color="#10b981"/><stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  
+  <path d="M130,54 Q210,8 290,54 Q354,158 386,456 Q210,432 34,456 Q66,158 130,54 Z" fill="url(#b_cloak_1)" stroke="#020617" stroke-width="6"/>
+  <path d="M148,290 Q130,376 126,464 L176,470 Q186,386 194,310 Z" fill="url(#b_steel)" stroke="#020617" stroke-width="5"/>
+  <path d="M226,310 Q234,386 244,470 L294,464 Q290,376 272,290 Z" fill="url(#b_steel)" stroke="#020617" stroke-width="5"/>
+  <path d="M126,132 Q210,112 294,132 L272,306 Q210,320 148,306 Z" fill="url(#b_steel)" stroke="#020617" stroke-width="6"/>
+  <path d="M150,278 L270,278 L262,382 Q210,396 158,382 Z" fill="url(#b_cloak_1)" stroke="#020617" stroke-width="4.5"/>
+  <rect x="144" y="264" width="132" height="22" rx="4" fill="#eab308" stroke="#020617" stroke-width="4"/>
+  <circle cx="146" cy="146" r="15" fill="#eab308" stroke="#020617" stroke-width="4"/>
+  <circle cx="274" cy="146" r="15" fill="#eab308" stroke="#020617" stroke-width="4"/>
+  <path d="M160,152 Q210,192 260,152" fill="none" stroke="#eab308" stroke-width="6"/>
+  <circle cx="210" cy="196" r="24" fill="url(#b_aura_1)"/>
+  <polygon points="210,176 226,196 210,216 194,196" fill="#10b981" stroke="#020617" stroke-width="3.5"/>
+  <path d="M88,146 Q126,100 166,134 L146,184 L94,174 Z" fill="url(#b_steel)" stroke="#020617" stroke-width="5"/>
+  <path d="M332,146 Q294,100 254,134 L274,184 L326,174 Z" fill="url(#b_steel)" stroke="#020617" stroke-width="5"/>
+  <path d="M152,48 Q210,18 268,48 L274,130 L146,130 Z" fill="url(#b_cloak_1)" stroke="#020617" stroke-width="5"/>
+  <path d="M174,62 Q210,50 246,62 L242,124 Q210,140 178,124 Z" fill="url(#b_steel)" stroke="#020617" stroke-width="4.5"/>
+  <polygon points="184,84 202,88 186,94" fill="#4ade80"/>
+  <polygon points="236,84 218,88 234,94" fill="#4ade80"/>
+  <line x1="194" y1="108" x2="194" y2="124" stroke="#020617" stroke-width="3"/>
+  <line x1="210" y1="108" x2="210" y2="126" stroke="#020617" stroke-width="3"/>
+  <line x1="226" y1="108" x2="226" y2="124" stroke="#020617" stroke-width="3"/>
+  <path d="M110,170 Q76,204 54,234 L82,258 Q110,228 134,202 Z" fill="url(#b_steel)" stroke="#020617" stroke-width="5"/>
+  <circle cx="62" cy="242" r="46" fill="url(#b_aura_1)"/>
+  <circle cx="62" cy="242" r="15" fill="#ffffff" stroke="#10b981" stroke-width="4.5"/>
+  <path d="M310,170 Q342,206 360,238 L332,262 Q308,230 286,202 Z" fill="url(#b_steel)" stroke="#020617" stroke-width="5"/>
+  <circle cx="348" cy="250" r="32" fill="url(#b_aura_1)"/>
+</svg>

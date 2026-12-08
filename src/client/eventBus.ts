@@ -1,110 +1,107 @@
-export type SceneChangedPayload = { scene: string };
-export type ShowExitButtonPayload = {
-  active: boolean;
-  styleType?: 'leaderboard' | 'defeat';
+import type {
+  BossId,
+  BossTargetMode,
+  HeroId,
+  HeroPosition,
+  RiftModifierId,
+} from '../shared/incursion/types';
+
+export type ArenaHeroSync = {
+  id: HeroId;
+  position: HeroPosition;
+  hp: number;
+  maxHp: number;
+  alive: boolean;
+  ultCharge: number;
+  rage: number;
+  suppressed: boolean;
 };
 
-export function emitSceneChanged(payload: SceneChangedPayload): void {
-  window.dispatchEvent(new CustomEvent('sceneChanged', { detail: payload }));
+export type ArenaSyncPayload = {
+  phase: 'splash' | 'briefing' | 'battle' | 'result';
+  bossId: BossId;
+  bossHp: number;
+  bossMaxHp: number;
+  bossShield: number;
+  bossPhase: 1 | 2 | 3;
+  activeRift: RiftModifierId;
+  stabilityPercent: number;
+  intentTarget: BossTargetMode;
+  intentDamage: number;
+  intentCounterable: boolean;
+  tauntHeroId: HeroId | null;
+  squadBlock: number;
+  heroes: ArenaHeroSync[];
+};
+
+export type ArenaVfxPayload = {
+  kind:
+    | 'intro'
+    | 'attack'
+    | 'block'
+    | 'heal'
+    | 'counter'
+    | 'synergy'
+    | 'ultimate'
+    | 'reposition'
+    | 'boss_attack'
+    | 'rift_shift'
+    | 'victory'
+    | 'defeat';
+  heroId?: HeroId;
+  label?: string;
+  color?: string;
+};
+
+const ARENA_SYNC_EVENT = 'incursion:arenaSync';
+const ARENA_VFX_EVENT = 'incursion:arenaVfx';
+const INTEL_TOAST_EVENT = 'incursion:intelToast';
+
+let latestArenaState: ArenaSyncPayload | null = null;
+
+export function getLatestArenaState(): ArenaSyncPayload | null {
+  return latestArenaState;
 }
 
-export function onSceneChanged(handler: (payload: SceneChangedPayload) => void): () => void {
-  const listener = (event: Event) => {
-    if (event instanceof CustomEvent && typeof event.detail?.scene === 'string') {
-      handler(event.detail);
+export function emitArenaSync(payload: ArenaSyncPayload): void {
+  latestArenaState = payload;
+  window.dispatchEvent(new CustomEvent(ARENA_SYNC_EVENT, { detail: payload }));
+}
+
+export function onArenaSync(handler: (payload: ArenaSyncPayload) => void): () => void {
+  const listener = (event: Event): void => {
+    if (event instanceof CustomEvent && event.detail) {
+      handler(event.detail as ArenaSyncPayload);
     }
   };
-  window.addEventListener('sceneChanged', listener);
-  return () => window.removeEventListener('sceneChanged', listener);
+  window.addEventListener(ARENA_SYNC_EVENT, listener);
+  return () => window.removeEventListener(ARENA_SYNC_EVENT, listener);
 }
 
-export function emitPlayerHearts(current: number, maximum: number): void {
-  window.dispatchEvent(new CustomEvent('playerHeartsChanged', { detail: { current, maximum } }));
+export function emitArenaVfx(payload: ArenaVfxPayload): void {
+  window.dispatchEvent(new CustomEvent(ARENA_VFX_EVENT, { detail: payload }));
 }
 
-export function onPlayerHeartsChanged(handler: (current: number, maximum: number) => void): () => void {
-  const listener = (event: Event) => {
-    if (event instanceof CustomEvent && typeof event.detail?.current === 'number' && typeof event.detail?.maximum === 'number') {
-      handler(event.detail.current, event.detail.maximum);
+export function onArenaVfx(handler: (payload: ArenaVfxPayload) => void): () => void {
+  const listener = (event: Event): void => {
+    if (event instanceof CustomEvent && event.detail) {
+      handler(event.detail as ArenaVfxPayload);
     }
   };
-  window.addEventListener('playerHeartsChanged', listener);
-  return () => window.removeEventListener('playerHeartsChanged', listener);
-}
-
-export function emitStarterPackOpened(): void {
-  window.dispatchEvent(new CustomEvent('starterPackOpened'));
-}
-
-export function onStarterPackOpened(handler: () => void): () => void {
-  window.addEventListener('starterPackOpened', handler);
-  return () => window.removeEventListener('starterPackOpened', handler);
-}
-
-export function emitDailyBoosterFinished(): void {
-  window.dispatchEvent(new CustomEvent('dailyBoosterFinished'));
-}
-
-export function onDailyBoosterFinished(handler: () => void): () => void {
-  window.addEventListener('dailyBoosterFinished', handler);
-  return () => window.removeEventListener('dailyBoosterFinished', handler);
+  window.addEventListener(ARENA_VFX_EVENT, listener);
+  return () => window.removeEventListener(ARENA_VFX_EVENT, listener);
 }
 
 export function emitIntelToast(message: string): void {
-  window.dispatchEvent(new CustomEvent('intelToast', { detail: { msg: message } }));
+  window.dispatchEvent(new CustomEvent(INTEL_TOAST_EVENT, { detail: { message } }));
 }
 
 export function onIntelToast(handler: (message: string) => void): () => void {
-  const listener = (event: Event) => {
-    if (event instanceof CustomEvent && typeof event.detail?.msg === 'string') {
-      handler(event.detail.msg);
+  const listener = (event: Event): void => {
+    if (event instanceof CustomEvent && typeof event.detail?.message === 'string') {
+      handler(event.detail.message);
     }
   };
-  window.addEventListener('intelToast', listener);
-  return () => window.removeEventListener('intelToast', listener);
-}
-
-export function onShowExitButton(handler: (payload: ShowExitButtonPayload) => void): () => void {
-  const listener = (event: Event) => {
-    if (event instanceof CustomEvent && typeof event.detail?.active === 'boolean') {
-      handler(event.detail);
-    }
-  };
-  window.addEventListener('showExitButton', listener);
-  return () => window.removeEventListener('showExitButton', listener);
-}
-
-export function emitShowClaimButton(active: boolean): void {
-  window.dispatchEvent(new CustomEvent('showClaimButton', { detail: { active } }));
-}
-
-export function onShowClaimButton(handler: (active: boolean) => void): () => void {
-  const listener = (event: Event) => {
-    if (event instanceof CustomEvent && typeof event.detail?.active === 'boolean') {
-      handler(event.detail.active);
-    }
-  };
-  window.addEventListener('showClaimButton', listener);
-  return () => window.removeEventListener('showClaimButton', listener);
-}
-
-export function emitReturnToInlineSplash(): void {
-  window.dispatchEvent(new CustomEvent('returnToInlineSplash'));
-}
-
-export function onReturnToInlineSplash(handler: () => void): () => void {
-  window.addEventListener('returnToInlineSplash', handler);
-  return () => window.removeEventListener('returnToInlineSplash', handler);
-}
-
-export function emitExpeditionGoldChanged(gold: number): void {
-  window.dispatchEvent(new CustomEvent('expeditionGoldChanged', { detail: { gold } }));
-}
-
-export function onExpeditionGoldChanged(handler: (gold: number) => void): () => void {
-  const listener = (event: Event) => {
-    if (event instanceof CustomEvent && typeof event.detail?.gold === 'number') handler(event.detail.gold);
-  };
-  window.addEventListener('expeditionGoldChanged', listener);
-  return () => window.removeEventListener('expeditionGoldChanged', listener);
+  window.addEventListener(INTEL_TOAST_EVENT, listener);
+  return () => window.removeEventListener(INTEL_TOAST_EVENT, listener);
 }

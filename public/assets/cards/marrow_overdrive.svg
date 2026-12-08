@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 170">
+  <defs>
+    <linearGradient id="ca_marrow_overdrive" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#047857"/><stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+  </defs>
+  <rect width="280" height="170" fill="url(#ca_marrow_overdrive)"/>
+  <g opacity="0.22" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="0" x2="280" y2="170"/>
+    <line x1="280" y1="0" x2="0" y2="170"/>
+  </g>
+  
+        <circle cx="140" cy="110" r="62" fill="#4ade80" opacity="0.25"/>
+        <path d="M40,145 L95,112 L140,136 L185,110 L240,145" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M108,42 L172,42 L182,92 L152,110 L128,110 L98,92 Z" fill="#4ade80" stroke="#020617" stroke-width="5"/>
+        
+</svg>

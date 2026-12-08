@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 170">
+  <defs>
+    <linearGradient id="ca_vesper_siphon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#312e81"/><stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+  </defs>
+  <rect width="280" height="170" fill="url(#ca_vesper_siphon)"/>
+  <g opacity="0.22" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="0" x2="280" y2="170"/>
+    <line x1="280" y1="0" x2="0" y2="170"/>
+  </g>
+  
+        <circle cx="140" cy="85" r="54" fill="none" stroke="#fbbf24" stroke-width="6"/>
+        <circle cx="140" cy="85" r="38" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="8 6"/>
+        <rect x="112" y="57" width="56" height="56" transform="rotate(45 140 85)" fill="none" stroke="#fbbf24" stroke-width="3.5"/>
+        <line x1="30" y1="85" x2="255" y2="85" stroke="#ffffff" stroke-width="5" opacity="0.85"/>
+        
+</svg>

@@ -1,7 +1,7 @@
 {
   "private": true,
-  "name": "cattack-game",
-  "version": "0.0.2",
+  "name": "dooms-battleworld",
+  "version": "0.0.0",
   "license": "BSD-3-Clause",
   "type": "module",
   "scripts": {
@@ -9,20 +9,20 @@
     "deploy": "npm run type-check && npm run lint && devvit upload",
     "dev": "devvit playtest",
     "launch": "npm run deploy && devvit publish",
-    "lint": "eslint 'src/**/*.{ts,tsx}'",
+    "lint": "eslint src",
     "login": "devvit login",
     "prettier": "prettier --write .",
-    "test": "node --experimental-transform-types --test tests/cardRules.test.mjs tests/cardClaimFlair.test.mjs",
+    "test": "node --import ./tests/ts-loader.mjs --test tests/incursionEngine.test.mjs tests/incursionPersistence.test.mjs",
     "type-check": "tsc --build"
   },
   "engines": {
     "node": ">=22.2.0"
   },
   "dependencies": {
-    "@devvit/start": "0.13.8",
-    "@devvit/web": "0.13.8",
+    "@devvit/start": "^0.15.6",
+    "@devvit/web": "^0.15.6",
     "@hono/node-server": "2.0.8",
-    "devvit": "0.13.8",
+    "devvit": "^0.15.6",
     "hono": "4.12.28",
     "phaser": "4.2.0",
     "react": "^19.2.7",

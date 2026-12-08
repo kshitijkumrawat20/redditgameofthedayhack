@@ -7,7 +7,7 @@ export const menu = new Hono();
 
 menu.post('/post-create', async (c) => {
   try {
-    const post = await createPost({ isDailyBooster: false });
+    const post = await createPost();
 
     return c.json<UiResponse>(
       {
@@ -25,25 +25,3 @@ menu.post('/post-create', async (c) => {
     );
   }
 });
-
-menu.post('/post-booster-pack', async (c) => {
-  try {
-    const post = await createPost({ isDailyBooster: true });
-
-    return c.json<UiResponse>(
-      {
-        navigateTo: `https://reddit.com/r/${context.subredditName}/comments/${post.id}`,
-      },
-      200
-    );
-  } catch (error) {
-    console.error(`Error creating booster pack post: ${error}`);
-    return c.json<UiResponse>(
-      {
-        showToast: 'Failed to create booster pack post',
-      },
-      400
-    );
-  }
-});
-

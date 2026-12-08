@@ -1,35 +1,38 @@
 /**
- * seed.ts — Shared seeded RNG system.
+ * seed.ts — Shared deterministic UTC daily seed & Mulberry32 PRNG.
  *
- * getDailySeed() returns a string like "CATTACK-2026-06-19" that is
- * identical for every player on the same calendar day (UTC).
- *
- * createRng(seed) returns a function that produces deterministic
- * pseudo-random numbers in [0, 1) using a lightweight mulberry32 PRNG
- * so we avoid shipping the full seedrandom bundle on the server.
+ * Adapted from Cattack's shared seeded RNG system (BSD-3-Clause).
  */
 
-export function getDailySeed(): string {
-  const now = new Date();
-  const y = now.getUTCFullYear();
-  const m = String(now.getUTCMonth() + 1).padStart(2, '0');
-  const d = String(now.getUTCDate()).padStart(2, '0');
-  return `CATTACK-${y}-${m}-${d}`;
+export function getUtcDateKey(date: Date = new Date()): string {
+  const y = date.getUTCFullYear();
+  const m = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(date.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
 }
 
-/** Simple string → uint32 hash (djb2). */
-function hashSeed(seed: string): number {
-  let h = 5381;
+export function isValidUtcDateKey(dateKey: string): boolean {
+  return /^\d{4}-\d{2}-\d{2}$/.test(dateKey);
+}
+
+export function getDailySeed(dateKey: string = getUtcDateKey()): string {
+  return `INCURSION-${dateKey}`;
+}
+
+/** Simple string -> uint32 hash (FNV-1a). */
+export function hashSeed(seed: string): number {
+  let h = 2166136261;
   for (let i = 0; i < seed.length; i++) {
-    h = ((h << 5) + h) ^ seed.charCodeAt(i);
-    h = h >>> 0; // keep unsigned 32-bit
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+    h = h >>> 0;
   }
   return h;
 }
 
-/** Mulberry32 — tiny, fast, good-quality 32-bit PRNG. */
-function mulberry32(seed: number): () => number {
-  let s = seed;
+/** Mulberry32 — tiny, fast, deterministic 32-bit PRNG in [0, 1). */
+export function createRng(seed: string): () => number {
+  let s = hashSeed(seed);
   return () => {
     s += 0x6d2b79f5;
     let t = s;
@@ -39,10 +42,17 @@ function mulberry32(seed: number): () => number {
   };
 }
 
-/**
- * createRng(seed) → () => number in [0, 1)
- * Pass the daily seed string; identical seeds produce identical sequences.
- */
-export function createRng(seed: string): () => number {
-  return mulberry32(hashSeed(seed));
+/** Deterministic Fisher-Yates shuffle using provided RNG. */
+export function shuffleWithRng<T>(items: readonly T[], rng: () => number): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    const current = copy[i];
+    const swap = copy[j];
+    if (current !== undefined && swap !== undefined) {
+      copy[i] = swap;
+      copy[j] = current;
+    }
+  }
+  return copy;
 }

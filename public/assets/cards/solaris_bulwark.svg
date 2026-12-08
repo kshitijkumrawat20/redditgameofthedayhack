@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 170">
+  <defs>
+    <linearGradient id="ca_solaris_bulwark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+  </defs>
+  <rect width="280" height="170" fill="url(#ca_solaris_bulwark)"/>
+  <g opacity="0.22" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="0" x2="280" y2="170"/>
+    <line x1="280" y1="0" x2="0" y2="170"/>
+  </g>
+  
+        <circle cx="140" cy="85" r="56" fill="#38bdf8" opacity="0.22"/>
+        <circle cx="140" cy="85" r="42" fill="#dc2626" stroke="#020617" stroke-width="5"/>
+        <circle cx="140" cy="85" r="28" fill="#f8fafc" stroke="#020617" stroke-width="3"/>
+        <circle cx="140" cy="85" r="14" fill="#1d4ed8"/>
+        <polygon points="140,73 144,82 153,82 146,87 148,96 140,91 132,96 134,87 127,82 136,82" fill="#ffffff"/>
+        
+</svg>

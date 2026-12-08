@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 440">
+  <defs>
+    <linearGradient id="vs_robe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4338ca"/><stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="vs_cloak" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef4444"/><stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+  </defs>
+  <!-- Tall high-collared mystic cloak -->
+  <path d="M108,42 Q160,18 212,42 L232,126 Q256,245 262,380 Q160,358 58,380 Q64,245 88,126 Z" fill="url(#vs_cloak)" stroke="#020617" stroke-width="5"/>
+  <!-- Flowing tunic & boots -->
+  <path d="M114,116 Q160,104 206,116 L222,354 Q160,368 98,354 Z" fill="url(#vs_robe)" stroke="#020617" stroke-width="4.5"/>
+  <path d="M114,354 L108,404 L144,404 L148,354 Z" fill="#1e1b4b" stroke="#020617" stroke-width="4"/>
+  <path d="M172,354 L176,404 L212,404 L206,354 Z" fill="#1e1b4b" stroke="#020617" stroke-width="4"/>
+  <path d="M114,216 Q160,228 206,216 L208,236 Q160,248 112,236 Z" fill="#f59e0b" stroke="#020617" stroke-width="4"/>
+  <circle cx="160" cy="144" r="14" fill="#fde047" stroke="#020617" stroke-width="3.5"/>
+  <ellipse cx="160" cy="144" rx="7" ry="4" fill="#22d3ee"/>
+  <!-- Head & silver-streaked hair -->
+  <path d="M138,54 Q160,32 182,54 L180,102 Q160,114 140,102 Z" fill="#f5d0a9" stroke="#020617" stroke-width="4"/>
+  <path d="M132,56 Q160,30 188,56 L182,70 L138,70 Z" fill="#0f172a" stroke="#020617" stroke-width="3"/>
+  <path d="M132,64 L138,76 M188,64 L182,76" stroke="#f8fafc" stroke-width="4"/>
+  <!-- Conjuring arms -->
+  <path d="M112,126 Q80,158 64,192 L88,206 Q106,174 124,154 Z" fill="url(#vs_robe)" stroke="#020617" stroke-width="4.5"/>
+  <path d="M208,126 Q240,158 256,192 L232,206 Q214,174 196,154 Z" fill="url(#vs_robe)" stroke="#020617" stroke-width="4.5"/>
+  <!-- Spinning golden eldritch mandalas -->
+  <g stroke="#fbbf24" fill="none">
+    <circle cx="62" cy="196" r="34" stroke-width="4"/>
+    <circle cx="62" cy="196" r="22" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <polygon points="62,166 88,211 36,211" stroke-width="2.5"/>
+    <circle cx="258" cy="196" r="38" stroke-width="4.5"/>
+    <circle cx="258" cy="196" r="26" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <rect x="240" y="178" width="36" height="36" transform="rotate(45 258 196)" stroke-width="2.5"/>
+  </g>
+</svg>

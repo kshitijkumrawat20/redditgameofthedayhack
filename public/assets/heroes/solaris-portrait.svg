@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="64 20 192 192">
+  <defs>
+    <linearGradient id="s_blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <!-- Tactical legs & red boots -->
+  <path d="M118,248 Q104,322 104,394 L138,400 Q146,324 150,264 Z" fill="url(#s_blue)" stroke="#020617" stroke-width="4.5"/>
+  <path d="M170,264 Q174,324 182,400 L216,394 Q216,322 202,248 Z" fill="url(#s_blue)" stroke="#020617" stroke-width="4.5"/>
+  <path d="M102,338 Q120,328 140,338 L138,402 L102,400 Z" fill="#dc2626" stroke="#020617" stroke-width="4"/>
+  <path d="M180,338 Q200,328 218,338 L218,400 L182,402 Z" fill="#dc2626" stroke="#020617" stroke-width="4"/>
+  <!-- Torso -->
+  <path d="M100,112 Q160,96 220,112 L200,252 Q160,262 120,252 Z" fill="url(#s_blue)" stroke="#020617" stroke-width="5"/>
+  <rect x="128" y="196" width="16" height="44" fill="#ef4444" stroke="#020617" stroke-width="2.5"/>
+  <rect x="152" y="196" width="16" height="44" fill="#f8fafc" stroke="#020617" stroke-width="2.5"/>
+  <rect x="176" y="196" width="16" height="44" fill="#ef4444" stroke="#020617" stroke-width="2.5"/>
+  <polygon points="160,134 166,150 183,150 169,160 174,176 160,166 146,176 151,160 137,150 154,150" fill="#f8fafc" stroke="#020617" stroke-width="3"/>
+  <!-- Winged Helmet -->
+  <path d="M134,52 Q160,28 186,52 L188,104 Q160,116 132,104 Z" fill="url(#s_blue)" stroke="#020617" stroke-width="4.5"/>
+  <path d="M140,78 L180,78 L176,104 Q160,114 144,104 Z" fill="#f5d0a9" stroke="#020617" stroke-width="3"/>
+  <polygon points="134,62 112,46 124,68" fill="#f8fafc" stroke="#020617" stroke-width="3"/>
+  <polygon points="186,62 208,46 196,68" fill="#f8fafc" stroke="#020617" stroke-width="3"/>
+  <!-- Left & Right Arms + Star Shield -->
+  <path d="M102,122 Q68,158 66,204 L92,210 Q104,174 118,148 Z" fill="url(#s_blue)" stroke="#020617" stroke-width="4.5"/>
+  <path d="M214,124 Q244,156 250,188 L228,198 Q214,172 200,152 Z" fill="url(#s_blue)" stroke="#020617" stroke-width="4.5"/>
+  <circle cx="242" cy="198" r="56" fill="#dc2626" stroke="#020617" stroke-width="5"/>
+  <circle cx="242" cy="198" r="42" fill="#f8fafc" stroke="#020617" stroke-width="3.5"/>
+  <circle cx="242" cy="198" r="28" fill="#dc2626" stroke="#020617" stroke-width="3"/>
+  <circle cx="242" cy="198" r="16" fill="#1d4ed8" stroke="#020617" stroke-width="3"/>
+  <polygon points="242,184 246,194 256,194 248,200 251,210 242,204 233,210 236,200 228,194 238,194" fill="#f8fafc"/>
+</svg>

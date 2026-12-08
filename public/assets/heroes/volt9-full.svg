@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 440">
+  <defs>
+    <linearGradient id="v9red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f87171"/><stop offset="45%" stop-color="#dc2626"/><stop offset="100%" stop-color="#450a0a"/>
+    </linearGradient>
+    <linearGradient id="v9gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#eab308"/><stop offset="100%" stop-color="#713f12"/>
+    </linearGradient>
+    <radialGradient id="v9core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="40%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Flight thruster flares -->
+  <path d="M104,394 Q118,438 134,394 Z" fill="#67e8f9" opacity="0.9"/>
+  <path d="M188,394 Q202,438 218,394 Z" fill="#67e8f9" opacity="0.9"/>
+  <!-- Dynamic armored legs -->
+  <path d="M118,242 Q98,312 100,392 L134,398 Q142,320 150,260 Z" fill="url(#v9red)" stroke="#020617" stroke-width="4.5"/>
+  <path d="M170,260 Q180,320 186,398 L220,392 Q222,312 202,242 Z" fill="url(#v9red)" stroke="#020617" stroke-width="4.5"/>
+  <path d="M101,316 Q118,306 138,318 L136,350 Q118,342 100,350 Z" fill="url(#v9gold)" stroke="#020617" stroke-width="3.5"/>
+  <path d="M182,318 Q202,306 219,316 L220,350 Q202,342 184,350 Z" fill="url(#v9gold)" stroke="#020617" stroke-width="3.5"/>
+  <!-- Left forearm & shoulder -->
+  <path d="M98,122 Q64,158 58,208 L84,218 Q98,176 114,148 Z" fill="url(#v9red)" stroke="#020617" stroke-width="4.5"/>
+  <path d="M56,192 L86,204 L78,228 L52,216 Z" fill="url(#v9gold)" stroke="#020617" stroke-width="4"/>
+  <!-- Sculpted V-taper armored torso -->
+  <path d="M98,112 Q160,96 222,112 L202,248 Q160,262 118,248 Z" fill="url(#v9red)" stroke="#020617" stroke-width="5"/>
+  <path d="M112,124 Q160,142 208,124 L196,192 Q160,204 124,192 Z" fill="url(#v9gold)" opacity="0.28"/>
+  <path d="M126,196 L194,196 L186,246 Q160,256 134,246 Z" fill="url(#v9gold)" stroke="#020617" stroke-width="4"/>
+  <!-- Angular shoulder pauldrons -->
+  <path d="M78,122 Q98,84 134,108 L120,142 L84,138 Z" fill="url(#v9red)" stroke="#020617" stroke-width="4.5"/>
+  <path d="M242,122 Q222,84 186,108 L200,142 L236,138 Z" fill="url(#v9red)" stroke="#020617" stroke-width="4.5"/>
+  <!-- Arc chest reactor -->
+  <circle cx="160" cy="154" r="34" fill="url(#v9core)"/>
+  <polygon points="160,136 178,148 171,170 149,170 142,148" fill="#e0f2fe" stroke="#020617" stroke-width="3.5"/>
+  <circle cx="160" cy="154" r="8" fill="#38bdf8"/>
+  <!-- Sculpted cybernetic helmet -->
+  <path d="M132,48 Q160,24 188,48 L190,94 Q160,114 130,94 Z" fill="url(#v9red)" stroke="#020617" stroke-width="4.5"/>
+  <path d="M136,52 Q160,44 184,52 L178,94 Q160,108 142,94 Z" fill="url(#v9gold)" stroke="#020617" stroke-width="3.5"/>
+  <polygon points="140,68 156,73 142,78" fill="#a5f3fc" stroke="#020617" stroke-width="2"/>
+  <polygon points="180,68 164,73 178,78" fill="#a5f3fc" stroke="#020617" stroke-width="2"/>
+  <!-- Aimed right repulsor arm -->
+  <path d="M214,126 L278,158 L266,188 L202,158 Z" fill="url(#v9gold)" stroke="#020617" stroke-width="4.5"/>
+  <circle cx="276" cy="174" r="28" fill="url(#v9core)"/>
+  <circle cx="276" cy="174" r="10" fill="#ffffff" stroke="#0ea5e9" stroke-width="4"/>
+</svg>

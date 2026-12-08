@@ -1,6 +1,6 @@
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
-  "name": "cattack-game",
+  "name": "dooms-battleworld",
   "marketingAssets": {
     "icon": "public/assets/app-icon.png"
   },
@@ -22,40 +22,27 @@
   "permissions": {
     "reddit": {
       "scope": "moderator",
-      "asUser": ["SUBMIT_POST", "SUBSCRIBE_TO_SUBREDDIT"]
+      "asUser": [
+        "SUBMIT_POST",
+        "SUBMIT_COMMENT",
+        "SUBSCRIBE_TO_SUBREDDIT"
+      ]
     }
   },
   "menu": {
     "items": [
       {
-        "label": "Create a new post",
-        "description": "cattack-game",
+        "label": "Post Daily Incursion",
+        "description": "Create today's INCursion: Last Stand daily tactical boss post",
         "location": "subreddit",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/post-create"
-      },
-      {
-        "label": "Post Booster Pack",
-        "description": "Force post the daily booster pack scene",
-        "location": "subreddit",
-        "forUserType": "moderator",
-        "endpoint": "/internal/menu/post-booster-pack"
-      },
-      {
-        "label": "Example form",
-        "description": "Show a simple form",
-        "location": "subreddit",
-        "forUserType": "moderator",
-        "endpoint": "/internal/menu/example-form"
       }
     ]
   },
-  "forms": {
-    "exampleForm": "/internal/form/example-submit"
-  },
   "scheduler": {
     "tasks": {
-      "daily-free-booster": {
+      "daily-incursion-post": {
         "endpoint": "/internal/scheduler/daily-run-post",
         "cron": "0 0 * * *"
       }
@@ -69,6 +56,6 @@
     "dev": "vite build --watch"
   },
   "dev": {
-    "subreddit": "cattack_game_dev"
+    "subreddit": "battleworld_by_doom"
   }
 }

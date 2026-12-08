@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="64 20 192 192">
+  <defs>
+    <linearGradient id="k_cape" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef4444"/><stop offset="100%" stop-color="#450a0a"/>
+    </linearGradient>
+    <linearGradient id="k_armor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <!-- Dramatic billowing crimson cape -->
+  <path d="M104,110 Q42,190 28,386 Q88,364 134,378 Q170,356 208,384 Q202,220 202,114 Z" fill="url(#k_cape)" stroke="#020617" stroke-width="5"/>
+  <!-- Muscular legs & greaves -->
+  <path d="M118,248 Q102,324 102,398 L138,402 Q148,320 152,262 Z" fill="#1e293b" stroke="#020617" stroke-width="4.5"/>
+  <path d="M168,262 Q176,320 184,402 L222,398 Q222,324 202,248 Z" fill="#1e293b" stroke="#020617" stroke-width="4.5"/>
+  <path d="M98,334 Q120,322 142,334 L138,402 L98,400 Z" fill="#cbd5e1" stroke="#020617" stroke-width="4"/>
+  <path d="M180,334 Q202,322 224,334 L222,400 L184,402 Z" fill="#cbd5e1" stroke="#020617" stroke-width="4"/>
+  <!-- Broad chestplate -->
+  <path d="M96,110 Q160,92 224,110 L204,252 Q160,264 116,252 Z" fill="url(#k_armor)" stroke="#020617" stroke-width="5"/>
+  <circle cx="134" cy="146" r="14" fill="#e2e8f0" stroke="#020617" stroke-width="3.5"/>
+  <circle cx="186" cy="146" r="14" fill="#e2e8f0" stroke="#020617" stroke-width="3.5"/>
+  <circle cx="134" cy="186" r="10" fill="#38bdf8" stroke="#020617" stroke-width="3"/>
+  <circle cx="186" cy="186" r="10" fill="#38bdf8" stroke="#020617" stroke-width="3"/>
+  <path d="M118,230 Q160,242 202,230 L200,252 Q160,262 120,252 Z" fill="#eab308" stroke="#020617" stroke-width="4"/>
+  <!-- Muscular arms -->
+  <path d="M100,120 Q66,158 62,208 L90,214 Q100,174 114,148 Z" fill="#f5d0a9" stroke="#020617" stroke-width="4.5"/>
+  <!-- Face & Winged Storm Helm -->
+  <path d="M134,64 L186,64 L180,104 Q160,118 140,104 Z" fill="#f5d0a9" stroke="#020617" stroke-width="4"/>
+  <path d="M128,66 Q160,28 192,66 L186,76 L134,76 Z" fill="#e2e8f0" stroke="#020617" stroke-width="4.5"/>
+  <path d="M130,66 Q102,48 92,24 Q112,38 128,54 Z" fill="#f8fafc" stroke="#020617" stroke-width="4"/>
+  <path d="M190,66 Q218,48 228,24 Q208,38 192,54 Z" fill="#f8fafc" stroke="#020617" stroke-width="4"/>
+  <circle cx="148" cy="84" r="4" fill="#22d3ee"/>
+  <circle cx="172" cy="84" r="4" fill="#22d3ee"/>
+  <!-- Raised Thunder Hammer -->
+  <path d="M214,122 Q248,96 266,76 L282,94 Q256,124 224,148 Z" fill="#f5d0a9" stroke="#020617" stroke-width="4.5"/>
+  <rect x="264" y="48" width="12" height="68" transform="rotate(20 270 82)" fill="#78350f" stroke="#020617" stroke-width="4"/>
+  <path d="M242,20 L306,20 L300,62 L248,62 Z" transform="rotate(20 274 41)" fill="#cbd5e1" stroke="#020617" stroke-width="4.5"/>
+  <polyline points="274,8 250,42 284,48 256,82 296,88" fill="none" stroke="#67e8f9" stroke-width="5" stroke-linecap="round"/>
+</svg>

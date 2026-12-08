@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 440">
+  <defs>
+    <linearGradient id="m_skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4ade80"/><stop offset="55%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/>
+    </linearGradient>
+    <linearGradient id="m_pants" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9333ea"/><stop offset="100%" stop-color="#3b0764"/>
+    </linearGradient>
+  </defs>
+  <!-- Heavy legs -->
+  <path d="M102,250 Q84,326 86,404 L142,408 Q148,334 154,268 Z" fill="url(#m_pants)" stroke="#020617" stroke-width="5"/>
+  <path d="M166,268 Q172,334 178,408 L234,404 Q236,326 218,250 Z" fill="url(#m_pants)" stroke="#020617" stroke-width="5"/>
+  <path d="M84,366 Q112,356 140,368 L142,410 L82,410 Z" fill="url(#m_skin)" stroke="#020617" stroke-width="4.5"/>
+  <path d="M180,368 Q208,356 236,366 L238,410 L178,410 Z" fill="url(#m_skin)" stroke="#020617" stroke-width="4.5"/>
+  <!-- Massive hulking torso -->
+  <path d="M68,118 Q160,72 252,118 Q242,198 224,262 Q160,276 96,262 Q78,198 68,118 Z" fill="url(#m_skin)" stroke="#020617" stroke-width="6"/>
+  <path d="M108,148 Q160,180 212,148" fill="none" stroke="#052e16" stroke-width="4"/>
+  <circle cx="160" cy="178" r="16" fill="#86efac" opacity="0.65"/>
+  <!-- Giant fists -->
+  <path d="M78,124 Q34,172 34,228 L68,258 Q96,204 106,174 Z" fill="url(#m_skin)" stroke="#020617" stroke-width="5.5"/>
+  <circle cx="54" cy="248" r="28" fill="url(#m_skin)" stroke="#020617" stroke-width="5"/>
+  <path d="M242,124 Q286,172 286,228 L252,258 Q224,204 214,174 Z" fill="url(#m_skin)" stroke="#020617" stroke-width="5.5"/>
+  <circle cx="266" cy="248" r="28" fill="url(#m_skin)" stroke="#020617" stroke-width="5"/>
+  <!-- Brow & Head -->
+  <path d="M126,54 Q160,30 194,54 L190,104 Q160,118 130,104 Z" fill="url(#m_skin)" stroke="#020617" stroke-width="5"/>
+  <path d="M124,56 Q160,24 196,56 L186,68 L134,68 Z" fill="#052e16" stroke="#020617" stroke-width="3"/>
+  <polygon points="138,76 154,80 140,84" fill="#fef08a" stroke="#020617" stroke-width="2"/>
+  <polygon points="182,76 166,80 180,84" fill="#fef08a" stroke="#020617" stroke-width="2"/>
+</svg>

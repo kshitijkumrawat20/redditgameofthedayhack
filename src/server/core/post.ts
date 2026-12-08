@@ -1,29 +1,24 @@
-import { reddit, context, redis } from '@devvit/web/server';
+import { reddit, context } from '@devvit/web/server';
 import { EntrypointHeight } from '@devvit/protos/types/reddit/devvit/post/v1/post.js';
-import { getDailySeed } from '../../shared/seed';
+import { MISSIONS } from '../../shared/incursion/catalog';
+import { generateDailyEncounter } from '../../shared/incursion/engine';
+import { getThemeManifest } from '../../shared/incursion/themeManifest';
+import { getUtcDateKey } from '../../shared/seed';
 
-export const createPost = async (options?: { isDailyBooster?: boolean }) => {
-  const isDailyBooster = options?.isDailyBooster ?? false;
+export const createPost = async () => {
   const subredditName = context.subredditName;
   if (!subredditName) {
     throw new Error('Subreddit name not found in context');
   }
 
-  const dailySeed = getDailySeed();
+  const dateKey = getUtcDateKey();
+  const encounter = generateDailyEncounter(dateKey);
+  const mission = MISSIONS[encounter.missionId];
+  const manifest = getThemeManifest();
+  const missionTitle = manifest.missionMeta[mission.id]?.title ?? mission.title;
+  const title = `${manifest.title} #${encounter.challengeNumber} [${dateKey}]: ${missionTitle} (${mission.maxTurns} Turns)`;
 
-  const now = new Date();
-  const formattedDate = now.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'numeric',
-    day: 'numeric',
-    timeZone: 'UTC',
-  });
-
-  const title = isDailyBooster
-    ? `CATTACK! Grab Your Booster Pack, Meow! — ${formattedDate}`
-    : `CATTACK! Play Now, Meow! — ${formattedDate}`;
-
-  console.log(`[post] Creating post (isDailyBooster: ${isDailyBooster}): "${title}" in r/${subredditName}`);
+  console.log(`[post] Creating daily post: "${title}" in r/${subredditName}`);
 
   const post = await reddit.submitCustomPost({
     subredditName,
@@ -31,17 +26,9 @@ export const createPost = async (options?: { isDailyBooster?: boolean }) => {
     entry: 'default',
     styles: {
       height: EntrypointHeight.TALL,
-      backgroundColorDark: '#000000FF',
+      backgroundColorDark: '#050812',
     },
   });
-
-  if (isDailyBooster) {
-    const boosterExpiresAt = Date.now() + 24 * 60 * 60 * 1000;
-    await redis.set(`daily_booster_post:${post.id}`, dailySeed, {
-      expiration: new Date(boosterExpiresAt),
-    });
-    await redis.set(`daily_booster_expires_at:${post.id}`, String(boosterExpiresAt));
-  }
 
   return post;
 };

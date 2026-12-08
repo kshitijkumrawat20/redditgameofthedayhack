@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 170">
+  <defs>
+    <linearGradient id="ca_volt_arc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#991b1b"/><stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+  </defs>
+  <rect width="280" height="170" fill="url(#ca_volt_arc)"/>
+  <g opacity="0.22" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="0" x2="280" y2="170"/>
+    <line x1="280" y1="0" x2="0" y2="170"/>
+  </g>
+  
+        <polygon points="36,85 268,42 268,128" fill="#38bdf8" opacity="0.4"/>
+        <polygon points="36,85 268,66 268,104" fill="#ffffff" opacity="0.9"/>
+        <circle cx="48" cy="85" r="24" fill="#38bdf8" stroke="#020617" stroke-width="4"/>
+        <circle cx="48" cy="85" r="10" fill="#ffffff"/>
+        
+</svg>

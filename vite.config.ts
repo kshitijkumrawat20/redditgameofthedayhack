@@ -8,7 +8,13 @@ export default defineConfig({
     devvit({
       client: {
         build: {
+          sourcemap: false,
           chunkSizeWarningLimit: 2000,
+        },
+      },
+      server: {
+        build: {
+          sourcemap: false,
         },
       },
     }),
